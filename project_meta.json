@@ -1,0 +1,7 @@
+{
+  "name": "PhishNet",
+  "dataset": "/mnt/data/phishnet/data/phishing_dataset_synthetic.csv",
+  "model": "/mnt/data/phishnet/models/phishing_model.pkl",
+  "rows": 500,
+  "accuracy": 0.81
+}

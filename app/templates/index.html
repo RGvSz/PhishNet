@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>PhishNet - URL Detector</title>
+    <style>
+      body { font-family: Arial, sans-serif; background:#f4f6f8; display:flex; align-items:center; justify-content:center; height:100vh; }
+      .card { background:white; padding:30px; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1); width:480px; }
+      input[type="text"] { width:100%; padding:12px; margin-bottom:12px; border-radius:6px; border:1px solid #ddd; }
+      button { padding:10px 16px; border-radius:6px; background:#007bff; color:white; border:none; cursor:pointer; }
+      .result { margin-top:18px; font-weight:600; }
+      .phish { color:#b00020; }
+      .safe { color: #006400; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>PhishNet - URL Detector</h2>
+      <form method="post">
+        <input type="text" name="url" placeholder="Enter URL (e.g. http://example.com/login)" required value="{{ url }}"/>
+        <button type="submit">Check URL</button>
+      </form>
+      {% if result %}
+        <div class="result {% if result=='Phishing' %}phish{% else %}safe{% endif %}">
+          Result: {{ result }} {% if confidence %} | Confidence: {{ confidence }}{% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
